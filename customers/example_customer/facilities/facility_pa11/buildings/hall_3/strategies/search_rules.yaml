@@ -32,7 +32,8 @@ search_rules:
   # ITEM_003 (see WMS-POC's inbound_advice scenario) needs FEFO with a
   # shelf-life floor - a more specific rule than the default, and takes
   # precedence for that one item per search-rule.schema.json's
-  # applies_to.item_id precedence rule.
+  # applies_to.item_id precedence rule. An example of that precedence on
+  # an example item: a real rule for one item is runtime configuration.
   # Its stock lives in COLD_ZONE_B (chilled, see putaway_rules.yaml), so
   # that is where the search looks.
   - id: "SEARCH_ITEM_003_FEFO"

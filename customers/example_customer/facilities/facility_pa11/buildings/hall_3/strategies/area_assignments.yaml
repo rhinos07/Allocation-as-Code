@@ -1,8 +1,9 @@
 # Item-level stock targets per zone without fixed places. Validates
 # against schemas/area-assignment.schema.json (per entry). Typically
-# written by a script from a slotting/ABC analysis; maintained here as
-# the result, not computed. Zone ids are Topology-as-Code's, item ids and
-# uom MasterData-as-Code's. Example values.
+# written by a script from a slotting/ABC analysis into the runtime
+# system. Zone ids are Topology-as-Code's, item ids and uom
+# MasterData-as-Code's. Example values on example items: real
+# assignments live in the runtime system, with the item master.
 #
 # These item-level min/max win over Topology-as-Code's area-level
 # replenishment_strategy for the same zone.
