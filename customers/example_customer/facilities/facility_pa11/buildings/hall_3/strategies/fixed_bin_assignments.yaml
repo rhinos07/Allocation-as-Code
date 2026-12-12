@@ -5,6 +5,9 @@
 #
 # These item-level min/max win over Topology-as-Code's area-level
 # REPL_PICKFACE_A (min 10 / max 50) for the same places.
+#
+# Example values on example items. Real assignments live in the runtime
+# system, with the item master.
 
 fixed_bin_assignments:
   # Fast mover: two fixed places, filled and picked in sequence order.

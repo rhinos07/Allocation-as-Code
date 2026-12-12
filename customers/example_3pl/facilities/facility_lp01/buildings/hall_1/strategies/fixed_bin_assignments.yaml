@@ -1,5 +1,6 @@
 # Fixed pick faces on the shared carton shelf. Validates against
-# schemas/fixed-bin-assignment.schema.json (per entry). Example values.
+# schemas/fixed-bin-assignment.schema.json (per entry). Example values on example
+# items: real assignments live in the runtime system.
 
 fixed_bin_assignments:
   - item_id: "ALPHA_001"

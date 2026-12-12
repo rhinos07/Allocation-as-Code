@@ -47,6 +47,8 @@ putaway_rules:
   # goes to COLD_ZONE_B only - the one chilled area, euro pallets only.
   # Found by Warehouse-as-Code rule R11: the earlier HBR/BLK steps had no
   # chilled place at all.
+  # An example of item_id precedence on an example item: a real rule for
+  # one item is runtime configuration.
   - id: "PUTAWAY_ITEM_003_LOT_PURE"
     applies_to:
       item_id: "ITEM_003"

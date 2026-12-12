@@ -18,7 +18,7 @@ pattern (JSON Schema validation, `structure/` vs. `strategies/`,
 |---|---|
 | [`Topology-as-Code`](https://github.com/rhinos07/Topology-as-Code) | Physical warehouse structure, material-flow communication, movement/replenishment rules |
 | [`OrderOrchestration-as-Code`](https://github.com/rhinos07/OrderOrchestration-as-Code) | How incoming orders are split, and which downstream workflow each split triggers |
-| [`MasterData-as-Code`](https://github.com/rhinos07/MasterData-as-Code) | Item/article master data, packaging/UOM hierarchy, sourcing & lifecycle rules |
+| [`MasterData-as-Code`](https://github.com/rhinos07/MasterData-as-Code) | Item structure (with example items): packaging/UOM hierarchy, tracking, sourcing & lifecycle rules |
 | **Allocation-as-Code** (this repo) | How a matching stock search is configured (search-zone sequence, selection strategy, constraints) and where incoming stock is put away (putaway-zone sequence, placement strategy, constraints) |
 
 This repo's `search_rule.steps[].zone` and `putaway_rule.steps[].zone`
@@ -30,6 +30,16 @@ them; `Warehouse-as-Code`'s `tools/check_sites.py` does, per site (see
 "Next Steps" below). `facility.id` and `allocation.id` must equal the
 facility/building ids in `Topology-as-Code`. No schema here enforces it;
 `Warehouse-as-Code`'s site check rejects a mismatch.
+
+**Everything keyed by an item id here is an example.** The real item
+master belongs to the runtime system (the WMS, or the ERP behind it), and
+so do the assignments keyed by real items: fixed bins, area assignments
+and rules for one item. This repo defines their shape and precedence,
+and shows each on `MasterData-as-Code`'s example items. A specification
+scopes its rules by `category`, `owner` or not at all;
+`applies_to.item_id` stays valid in the schema because a runtime can
+support it. See
+[Warehouse-as-Code ADR-0002](https://github.com/rhinos07/Warehouse-as-Code/blob/main/docs/adr/0002-item-master-belongs-to-the-runtime-system.md).
 
 ## Core Principle
 
@@ -208,11 +218,13 @@ python -m unittest discover -s tests -v
   face) with item-level `min_qty`/`max_qty`/`max_pick_qty` and a
   `sequence` among several places of the same item. A place is fixed to
   at most one item. Item-level values win over an area-level
-  `Topology-as-Code` `replenishment_strategy`.
+  `Topology-as-Code` `replenishment_strategy`. The entries in this repo
+  are examples; real assignments live in the runtime system.
 - **area_assignment** — item-level stock targets (`min_qty`/`max_qty`,
   optional `planned_qty`) for one zone **without** fixed places, e.g. a
   dynamic pick zone. Typically written by a script from a slotting or
-  ABC analysis; this repo stores the result, it does not compute it.
+  ABC analysis into the runtime system; this repo defines the shape and
+  holds example entries, it neither computes nor stores the real result.
   Wins over an area-level `replenishment_strategy` for the same zone;
   inside the zone, a `fixed_bin_assignment` governs the item's fixed
   places.
@@ -265,10 +277,14 @@ all implemented as of 2026-10-31.
 
 ### Out of Scope (By Design)
 
+- **Real item-keyed assignments**: the fixed bins, area assignments and
+  item-scoped rules of a real assortment are maintained in the runtime
+  system with the item master (Warehouse-as-Code ADR-0002). The entries
+  here are examples.
 - **Runtime state**: actual live on-hand quantities, reservations, which
   storage_point/batch a search actually resolved to, which free place a
   putaway actually booked - that's the WMS runtime database, not here.
-- **Item/article master data**: that's `MasterData-as-Code`.
+- **Item structure and example items**: that's `MasterData-as-Code`.
 - **Warehouse structure**: zone/storage_type definitions themselves -
   that's `Topology-as-Code`. This repo only references zone ids by
   string, the same way `OrderOrchestration-as-Code` references `target`
